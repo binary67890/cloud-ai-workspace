@@ -221,3 +221,34 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# 실습용 환경 변수와 API 키
+.env.*
+*.env
+*api_key
+*api_key.*
+*api-key
+*api-key.*
+*apikey
+*apikey.*
+*API_KEY
+*API_KEY.*
+secrets/
+secrets.json
+.aws/
+
+# 인증서와 개인키
+*.pem
+*.key
+*.ppk
+*.p12
+*.pfx
+.ssh/
+id_rsa*
+id_dsa*
+id_ecdsa*
+id_ed25519*
+*private_key
+*private_key.*
+*private-key
+*private-key.*
