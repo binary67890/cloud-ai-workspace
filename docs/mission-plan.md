@@ -4,10 +4,25 @@
 
 AWS 서울(ap-northeast-2)에서 SSH 접속, 웹 페이지 제공, AI 응답 확인, 자원 정리까지 직접 수행하고 증거를 남긴다.
 
-- EC2 t3.micro에 Ubuntu 24.04 LTS와 EBS 8 GiB gp3를 사용해 실습 환경을 통일한다.
+- EC2 t3.micro(CPU 크레딧 모드 Standard)에 Ubuntu 24.04 LTS와 EBS 8 GiB gp3를 사용해 실습 환경을 통일한다.
 - Nginx로 정적 페이지를 제공해 웹 서버 동작을 독립적으로 확인한다.
 - Python 표준 라이브러리의 os, urllib.request, json으로 환경 변수 읽기, HTTPS 요청, 응답 처리를 구현한다.
 - 네이토(NAITO)의 이용 자격, 키 발급 가능 여부, 요금과 호출 한도를 먼저 검토한다. 조건이 맞지 않으면 전환 사유를 기록하고 Gemini의 이용 조건을 확인한 뒤 사용한다.
+
+## PHASE 2 실습 예정 사항
+
+- 네이토의 OpenAI 호환 API를 교육용으로만 사용할 예정이다. 기본 URL은 `https://copa.codyssey.kr/v1`, 호출 경로는 `/chat/completions`, 모델은 `gpt-5.4-mini`이며 토큰 차감 배수는 0.5배다.
+- 서버 환경 변수 `AI_API_KEY`에서 키를 읽어 Bearer 인증에 사용한다. 호출 전에 [이용 조건 확인 현황](run-log.md)을 검토하고 호출 횟수와 응답 크기를 제한한다.
+
+### 서울 리전 5시간 예상 비용
+
+공인 IPv4 주소 1개와 월 730시간을 가정하면 크레딧 적용 전 합계는 약 **$0.095**다. EC2와 EBS 단가는 잠정 추정치이며 실행 전 서울 리전 요금과 사용 한도, 종료 예정 시각을 확인한다.
+
+| 항목 및 AWS 공식 요금 | 계산 기준 | 5시간 추정액 |
+| --- | --- | --- |
+| [EC2 t3.micro](https://aws.amazon.com/ko/ec2/pricing/on-demand/) | 시간당 $0.013(잠정) × 5시간 | $0.065 |
+| [EBS gp3](https://aws.amazon.com/ko/ebs/pricing/) | GB당 월 $0.09(잠정) × 8 × 5/730 | 약 $0.005 |
+| [공인 IPv4](https://aws.amazon.com/ko/vpc/pricing/) | 주소당 시간당 $0.005 × 5시간 | $0.025 |
 
 ## 단계별 계획
 
